@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunyo Gears | Ecommerce Analytics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#17243b;font-family:Arial,sans-serif}
+main{max-width:1600px;margin:auto;padding:28px}
+header{background:linear-gradient(115deg,#101c32,#244b7c);color:white;border-radius:18px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:13px;font-weight:bold;letter-spacing:4px}
+h1{font-size:30px;margin:14px 0 8px}
+header p{color:#cbd5e1;margin:0;line-height:1.6}
+.tag{border:1px solid #ffffff55;border-radius:20px;padding:10px 15px;font-size:12px;white-space:nowrap}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:24px 0;flex-wrap:wrap}
+.muted{color:#64748b;font-size:12px;line-height:1.6}
+h2{font-size:17px;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card,.panel{background:white;border:1px solid #e2e8f0;border-radius:15px;padding:20px;box-shadow:0 3px 12px #14233d06}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #14233d12}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.icon svg{width:23px;height:23px}
+.label{font-size:13px;color:#64748b;margin-top:16px}
+.value{font-size:29px;font-weight:800;margin:9px 0}
+.panels{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;margin-top:22px}
+.panel h3{font-size:17px;margin:0 0 6px}
+.donut{width:190px;height:190px;border-radius:50%;background:conic-gradient(#10b981 0 92.54%,#ef4444 92.54% 100%);display:grid;place-items:center;margin:25px auto}
+.center{width:145px;height:145px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.center strong{font-size:32px}
+.legend{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eef2f7;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.bar-row{margin:23px 0}
+.bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px}
+.track{height:12px;background:#eef2f7;border-radius:8px}
+.fill{height:100%;border-radius:8px}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.insight{background:#f8fafc;border-radius:10px;padding:18px;border-left:4px solid #2563eb}
+.insight strong{display:block;font-size:14px;margin-bottom:8px}
+footer{text-align:center;padding:28px;color:#64748b;font-size:12px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{padding:14px}header{padding:22px;flex-wrap:wrap}h1{font-size:24px}.panels,.insights{grid-template-columns:1fr}.card,.panel{padding:15px}.value{font-size:23px}}
+
+/* KUNYO PREMIUM V2 */
+body{
+ font-family:Inter,"Segoe UI",Arial,sans-serif;
+ background:#f3f6fb;
+}
+main{max-width:1680px;padding:24px}
+header{
+ position:relative;
+ overflow:hidden;
+ padding:25px 30px;
+ background:linear-gradient(115deg,#101c32,#1e3f68 70%,#285d91);
+}
+header h1{font-size:27px;margin:10px 0 7px}
+header p{font-size:13px}
+.header-art{width:145px;height:100px;flex-shrink:0}
+.header-right{display:flex;align-items:center;gap:25px}
+.tag{background:#ffffff10}
+.toolbar{margin:18px 0}
+h2{font-size:15px;margin:22px 0 12px}
+.grid{gap:12px}
+.card{
+ position:relative;
+ padding:15px 17px;
+ min-height:125px;
+ border:1px solid #ffffff;
+}
+.card-top{position:absolute;right:14px;top:14px}
+.icon{width:37px;height:37px;background:#ffffffaa!important}
+.icon svg{width:21px;height:21px}
+.label{
+ margin-top:0;
+ padding-right:40px;
+ font-size:12px;
+ font-weight:600;
+ min-height:32px;
+}
+.value{font-size:28px;margin:3px 0 6px}
+.card .muted{font-size:11px}
+.panel{padding:18px}
+.panel h3{font-size:15px}
+.panels{gap:14px;margin-top:16px}
+.donut{width:155px;height:155px;margin:20px auto}
+.center{width:119px;height:119px}
+.center strong{font-size:27px}
+.legend{padding:9px 0}
+.bar-row{margin:17px 0}
+.track{height:9px}
+.nav-tabs{
+ display:flex;gap:8px;flex-wrap:wrap;
+ background:white;border:1px solid #e2e8f0;
+ padding:7px;border-radius:12px;margin-top:17px;
+}
+.nav-tabs a{
+ text-decoration:none;color:#475569;
+ font-size:12px;font-weight:600;
+ padding:10px 15px;border-radius:7px;
+}
+.nav-tabs a:hover,.nav-tabs a:focus-visible{
+ background:#eaf1ff;color:#2563eb;
+}
+.nav-tabs a:first-child{background:#172f50;color:white}
+.snapshot{
+ display:flex;align-items:center;gap:7px;
+ font-size:12px;color:#64748b;
+}
+.snapshot-dot{
+ width:8px;height:8px;border-radius:50%;
+ background:#d97706;
+}
+.section-anchor{scroll-margin-top:20px}
+.insight{padding:15px}
+footer{padding:20px}
+@media(min-width:1250px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ main{padding:12px}
+ header{padding:20px}
+ header h1{font-size:22px}
+ .header-art{display:none}
+ .card{padding:12px;min-height:140px}
+ .card-top{right:9px;top:9px}
+ .icon{width:29px;height:29px}
+ .icon svg{width:17px;height:17px}
+ .value{font-size:22px}
+ .label{padding-right:25px}
+}
+
+/* KUNYO ADVANCED ANALYTICS */
+.analytics-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+    margin:18px 0 24px;
+}
+.analytics-grid .panel {
+    min-width:0;
+    padding:20px;
+    background:#fff;
+    border:1px solid #e5eaf2;
+    border-radius:15px;
+    box-shadow:0 3px 14px #172f5008;
+}
+.analytics-grid h3 {
+    margin:0 0 5px;
+    font-size:16px;
+    color:#172f50;
+}
+.analytics-grid .wide {
+    grid-column:span 2;
+}
+.chart-svg {
+    width:100%;
+    height:auto;
+    display:block;
+    margin-top:12px;
+}
+.chart-legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:11px;
+    color:#64748b;
+    margin-top:12px;
+}
+.chart-legend span {
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+.analytics-bar {
+    margin:13px 0;
+}
+.analytics-label {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    margin-bottom:6px;
+}
+.analytics-track {
+    height:7px;
+    background:#edf1f7;
+    border-radius:8px;
+    overflow:hidden;
+}
+.analytics-fill {
+    height:100%;
+    border-radius:8px;
+}
+.health-donut {
+    width:155px;
+    height:155px;
+    margin:18px auto;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+}
+.health-center {
+    width:115px;
+    height:115px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+.health-center strong {
+    font-size:27px;
+    color:#172f50;
+}
+.financial-summary {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:16px 0;
+}
+.financial-tile {
+    padding:14px;
+    background:#f5f7fb;
+    border-radius:10px;
+}
+.financial-tile strong {
+    display:block;
+    margin-top:5px;
+    font-size:20px;
+    color:#172f50;
+}
+.snapshot-note {
+    font-size:11px;
+    color:#64748b;
+    line-height:1.7;
+}
+@media(max-width:1100px) {
+    .analytics-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+@media(max-width:650px) {
+    .analytics-grid {
+        grid-template-columns:1fr;
+    }
+    .analytics-grid .wide {
+        grid-column:span 1;
+    }
+    .financial-summary {
+        grid-template-columns:1fr;
+    }
+}
+
+
+/* KUNYO ORIGINAL BRANDING */
+.kunyo-header-logo {
+    display: block;
+    width: 190px;
+    height: 108px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+}
+@media(max-width: 650px) {
+    .kunyo-header-logo {
+        width: 115px;
+        height: 66px;
+    }
+}
+
+
+/* KUNYO LIVE CONNECTIVITY */
+.live-toolbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:12px 16px;
+    margin:12px 0;
+    background:#ffffff;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+}
+#live-status {
+    font-size:13px;
+    color:#475569;
+}
+#live-status[data-state="success"] {
+    color:#047857;
+}
+#live-status[data-state="error"] {
+    color:#b91c1c;
+}
+#live-refresh {
+    border:0;
+    border-radius:8px;
+    padding:10px 16px;
+    background:#163153;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+#live-refresh:disabled {
+    opacity:.5;
+    cursor:wait;
+}
+
+</style>
+
+
+<style>
+.report-toolbar{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:16px;
+ flex-wrap:wrap;background:#fff;
+ border:1px solid #e2e8f0;border-radius:12px;
+ padding:16px;margin:16px 0;
+}
+.report-note{
+ color:#64748b;font-size:12px;margin-top:5px;
+}
+.report-actions{
+ display:flex;align-items:center;
+ gap:10px;flex-wrap:wrap;
+}
+.report-actions label{
+ font-size:12px;color:#475569;font-weight:600;
+}
+.report-actions select,.report-actions button{
+ padding:10px 14px;border-radius:8px;
+ border:1px solid #dbe3ef;font:inherit;
+ font-size:13px;
+}
+.report-actions select{
+ background:#fff;color:#334155;
+}
+.report-actions button{
+ background:#163153;color:#fff;
+ font-weight:600;cursor:pointer;
+}
+.report-actions :disabled{
+ opacity:.5;cursor:not-allowed;
+}
+</style>
+
+
+<style>
+/* KUNYO CLICKABLE KPI CARDS */
+.card.kpi-clickable {
+    cursor: pointer;
+    position: relative;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.card.kpi-clickable:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15,23,42,.12);
+}
+.card.kpi-clickable:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+.kpi-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(100,116,139,.16);
+    font-size: 11px;
+    font-weight: 600;
+}
+#kpi-dialog {
+    width: min(760px,92vw);
+    max-height: 85vh;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    color: #0f172a;
+    background: white;
+    box-shadow: 0 24px 70px rgba(15,23,42,.25);
+}
+#kpi-dialog::backdrop {
+    background: rgba(15,23,42,.48);
+}
+.kpi-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+#kpi-dialog button {
+    cursor: pointer;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    padding: 9px 13px;
+    background: white;
+    color: #1e293b;
+}
+#kpi-search {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px;
+    margin: 12px 0;
+}
+#kpi-records {
+    max-height: 45vh;
+    overflow: auto;
+}
+#kpi-records button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+#kpi-records button:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+.kpi-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+#kpi-dialog button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+</style>
+
+
+<style>
+/* KUNYO PROFESSIONAL KPI DESIGN V1 */
+
+#products,
+#sales {
+    gap: 12px;
+}
+
+#products .card,
+#sales .card {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 20px;
+    grid-template-rows: auto auto auto;
+    column-gap: 12px;
+    row-gap: 3px;
+    align-content: center;
+    align-items: center;
+    position: relative;
+    background: #ffffff !important;
+    border: 1px solid #dfe4ea;
+    border-radius: 9px;
+    padding: 16px 14px;
+    min-height: 108px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 5px rgba(15,23,42,.035);
+    transition: border-color .15s ease,
+                box-shadow .15s ease;
+}
+
+#products .card-top,
+#sales .card-top {
+    position: static;
+    grid-column: 1;
+    grid-row: 1 / 4;
+    align-self: center;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+#products .card .icon,
+#sales .card .icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#products .card .icon svg,
+#sales .card .icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+#products .card .label,
+#sales .card .label {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    line-height: 1.4;
+    margin: 0;
+}
+
+#products .card .value,
+#sales .card .value {
+    grid-column: 2;
+    grid-row: 2;
+    color: #172033 !important;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+#products .card .muted,
+#sales .card .muted {
+    grid-column: 2;
+    grid-row: 3;
+    color: #64748b;
+    font-size: 10.5px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+#products .card .kpi-link,
+#sales .card .kpi-link {
+    grid-column: 3;
+    grid-row: 1 / 4;
+    align-self: center;
+    justify-self: end;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: 20px;
+    height: 24px;
+    overflow: hidden;
+    font-size: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+}
+
+#products .card .kpi-link > *,
+#sales .card .kpi-link > * {
+    display: none;
+}
+
+#products .card .kpi-link::after,
+#sales .card .kpi-link::after {
+    content: "\2192";
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+#products .card.kpi-clickable:hover,
+#sales .card.kpi-clickable:hover {
+    transform: none;
+    border-color: #94a3b8;
+    box-shadow: 0 3px 9px rgba(15,23,42,.07);
+}
+
+#products .card.kpi-clickable:focus-visible,
+#sales .card.kpi-clickable:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Meaningful warning colours only */
+
+#products .card .value[style*="#dc2626"],
+#sales .card .value[style*="#dc2626"] {
+    color: #dc2626 !important;
+}
+
+#products .card .value[style*="#d97706"],
+#sales .card .value[style*="#d97706"] {
+    color: #b45309 !important;
+}
+
+@media (max-width: 1100px) {
+    #products,
+    #sales {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    #products,
+    #sales {
+        grid-template-columns: 1fr;
+    }
+
+    #products .card,
+    #sales .card {
+        min-height: 100px;
+    }
+}
+</style>
+
+
+<style>
+/* KUNYO FINAL PROFESSIONAL DESIGN V2 */
+
+body {
+    background: #f4f6f9;
+}
+
+#products,
+#sales {
+    gap: 14px;
+}
+
+#products .card,
+#sales .card {
+    grid-template-columns: 54px minmax(0,1fr) 20px;
+    column-gap: 14px;
+    row-gap: 4px;
+    min-height: 116px;
+    padding: 16px;
+    border: 1px solid #dce2e9;
+    border-radius: 11px;
+    background: #ffffff !important;
+    box-shadow: 0 2px 4px rgba(15,23,42,.045);
+}
+
+#products .card .icon,
+#sales .card .icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+}
+
+#products .card .icon svg,
+#sales .card .icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+#products .card .label,
+#sales .card .label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #1e293b;
+}
+
+#products .card .value,
+#sales .card .value {
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -.65px;
+    line-height: 1.15;
+}
+
+#products .card .muted,
+#sales .card .muted {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+#products .card .kpi-link,
+#sales .card .kpi-link {
+    color: #334155;
+}
+
+#products .card .kpi-link::after,
+#sales .card .kpi-link::after {
+    font-size: 23px;
+}
+
+#products .card.kpi-clickable:hover,
+#sales .card.kpi-clickable:hover {
+    border-color: #8da4bf;
+    box-shadow: 0 4px 12px rgba(15,23,42,.08);
+    transform: none;
+}
+
+.report-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #ffffff;
+    padding: 16px 18px;
+    border: 1px solid #dce2e9;
+    border-radius: 11px;
+    margin: 16px 0;
+}
+
+.report-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 300px;
+    min-width: 0;
+}
+
+.report-heading strong {
+    font-size: 15px;
+    color: #172033;
+}
+
+.report-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #edf2f8;
+    color: #183453;
+    border-radius: 9px;
+}
+
+.report-heading-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.report-toolbar .live-toolbar {
+    display: contents;
+}
+
+.report-toolbar #live-status {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0;
+    white-space: normal;
+}
+
+.report-toolbar .report-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.report-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.report-toolbar button svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.report-toolbar button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.nav-tabs {
+    border-radius: 10px;
+    border: 1px solid #dce2e9;
+}
+
+@media (min-width: 1101px) and (max-width: 1450px) {
+    #products .card,
+    #sales .card {
+        grid-template-columns: 44px minmax(0,1fr) 16px;
+        column-gap: 10px;
+        padding: 13px;
+    }
+
+    #products .card .icon,
+    #sales .card .icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    #products .card .value,
+    #sales .card .value {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 560px) {
+    #products .card,
+    #sales .card {
+        min-height: 105px;
+    }
+
+    .report-toolbar .report-actions {
+        width: 100%;
+    }
+
+    .report-toolbar button {
+        flex-grow: 1;
+    }
+}
+</style>
+
+
+<style>
+/* KUNYO ANALYTICS NAVIGATION STYLES */
+
+.analytics-clickable {
+    cursor: pointer;
+    transition: background-color .15s ease,
+                box-shadow .15s ease;
+}
+
+.analytics-clickable:hover {
+    background-color: #f1f5f9 !important;
+    box-shadow: 0 0 0 1px #cbd5e1;
+    border-radius: 6px;
+}
+
+.analytics-clickable:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+</style>
+
+</head>
+<body>
+<main>
+<header>
+<div>
+<div class="brand">KUNYO GEARS</div>
+<h1>Ecommerce Command Center</h1>
+<p>Product intelligence, business performance and inventory insights.</p>
+</div>
+
+<div class="header-right">
+
+<div class="tag">Management Analytics</div>
+</div>
+
+</header>
+
+
+<section class="report-toolbar">
+
+  <div class="report-heading">
+    <div class="report-heading-icon">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <path d="M7 8h10M7 12h7M7 16h4"/>
+      </svg>
+    </div>
+
+    <div>
+      <strong>Reporting Controls</strong>
+      <div class="report-note">
+        Filters apply to monthly trends only.
+        Inventory is current; KPI totals remain all-time.
+      </div>
+    </div>
+  </div>
+
+  <div class="live-toolbar">
+    <span id="live-status" role="status" aria-live="polite">
+      Waiting for dashboard data...
+    </span>
+  </div>
+
+  <div class="report-actions">
+
+    <label for="report-period">Reporting period</label>
+
+    <select id="report-period" disabled>
+      <option value="3">Last 3 months</option>
+      <option value="6">Last 6 months</option>
+      <option value="12" selected>Last 12 months</option>
+    </select>
+
+    <button id="report-export" type="button" disabled>
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12M7 10l5 5 5-5"/>
+        <path d="M4 16v4h16v-4"/>
+      </svg>
+      Export CSV
+    </button>
+
+    <button id="live-refresh" type="button">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 7v5h-5M4 17v-5h5"/>
+        <path d="M6 7a8 8 0 0 1 14 5M18 17a8 8 0 0 1-14-5"/>
+      </svg>
+      Refresh Dashboard
+    </button>
+
+  </div>
+</section>
+
+
+<nav class="nav-tabs" aria-label="Dashboard sections">
+<a href="#overview">Overview</a>
+<a href="#inventory-section">Inventory</a>
+<a href="#sales-section">Sales &amp; Orders</a>
+<a href="#analytics-section">Analytics</a>
+<a href="#insights-section">Action Center</a>
+</nav>
+
+
+<div class="toolbar section-anchor" id="overview">
+<strong>Business Overview</strong>
+<span class="snapshot"><i class="snapshot-dot"></i>Live business analytics</span>
+</div>
+
+<h2 class="section-anchor" id="inventory-section">Product &amp; Inventory Intelligence</h2>
+<div class="grid" id="products"></div>
+
+<h2 class="section-anchor" id="sales-section">Sales &amp; Order Performance</h2>
+<div class="grid" id="sales"></div>
+
+
+<h2 class="section-anchor" id="analytics-section">
+Business Analytics &amp; Performance
+</h2>
+
+<div class="analytics-grid">
+
+<section class="panel wide">
+<h3>Monthly Order Trends</h3>
+<div class="muted">Shopping Cart orders by month</div>
+<div id="monthly-order-chart"></div>
+<div class="chart-legend">
+<span><i class="dot" style="background:#2563eb"></i>Total orders</span>
+<span><i class="dot" style="background:#f59e0b"></i>Draft</span>
+<span><i class="dot" style="background:#10b981"></i>Submitted</span>
+</div>
+</section>
+
+<section class="panel">
+<h3>Inventory Health</h3>
+<div class="muted">Positive physical stock</div>
+<div id="inventory-health"></div>
+</section>
+
+<section class="panel">
+<h3>Online Order Distribution</h3>
+<div class="muted">By document status</div>
+<div id="orders"></div>
+</section>
+
+<section class="panel">
+<h3>Leading Product Categories</h3>
+<div class="muted">Top 8 categories by product count</div>
+<div id="category-chart"></div>
+</section>
+
+<section class="panel">
+<h3>Leading Brands</h3>
+<div class="muted">Top 8 named brands by product count</div>
+<div id="brand-chart"></div>
+</section>
+
+<section class="panel wide">
+<h3>Financial Performance</h3>
+<div class="muted">Monthly sales invoice values in NPR</div>
+<div id="financial-summary"></div>
+<div id="financial-chart"></div>
+<div class="chart-legend">
+<span><i class="dot" style="background:#818cf8"></i>Draft invoice value</span>
+<span><i class="dot" style="background:#10b981"></i>Submitted invoice value</span>
+</div>
+</section>
+
+<section class="panel">
+<h3>Catalogue Intelligence</h3>
+<div class="muted">Product master data overview</div>
+<div id="catalogue-chart"></div>
+</section>
+
+</div>
+<h2 class="section-anchor" id="insights-section">Management Action Center</h2>
+<section class="panel">
+<div class="insights" id="dynamic-insights"></div>
+</section>
+
+<footer id="snapshot-footer"></footer>
+</main>
+
+<dialog id="kpi-dialog">
+    <div class="kpi-dialog-head">
+        <h2 id="kpi-title">Records</h2>
+        <button type="button" id="kpi-close">Close</button>
+    </div>
+    <p id="kpi-status" role="status"></p>
+    <input id="kpi-search" type="search"
+           placeholder="Search records..."
+           aria-label="Search records" disabled>
+    <div id="kpi-records"></div>
+    <div class="kpi-pagination">
+        <button type="button" id="kpi-prev" disabled>
+            Previous
+        </button>
+        <span id="kpi-page"></span>
+        <button type="button" id="kpi-next" disabled>
+            Next
+        </button>
+    </div>
+</dialog>
+
+<script>
+
+
+/* KUNYO KPI RECORD NAVIGATION */
+
+const KPI_METRICS = {
+    products: [
+        'total_items',
+        'storefront_products',
+        'inactive_items',
+        'in_stock',
+        'out_of_stock',
+        'upcoming',
+        'variants',
+        'low_stock'
+    ],
+    sales: [
+        'online_orders',
+        'draft_orders',
+        'submitted_orders',
+        'cancelled_orders',
+        'customers',
+        'draft_invoices',
+        'draft_invoice_value',
+        'submitted_invoice_value'
+    ]
+};
+
+const KPI_API =
+    '/api/method/deskgoo_ecommerce.api.kunyo_analytics'
+    + '.dashboard_drilldown.get_kpi_records';
+
+const kpiDialog = document.getElementById('kpi-dialog');
+const kpiSearch = document.getElementById('kpi-search');
+const kpiRecords = document.getElementById('kpi-records');
+const kpiStatus = document.getElementById('kpi-status');
+const kpiPrev = document.getElementById('kpi-prev');
+const kpiNext = document.getElementById('kpi-next');
+
+let kpiData = null;
+let kpiPage = 0;
+let kpiRequest = null;
+
+const KPI_PAGE_SIZE = 25;
+
+function renderKpiRecords() {
+    kpiRecords.replaceChildren();
+
+    if (!kpiData) return;
+
+    const query = kpiSearch.value.trim().toLowerCase();
+
+    const filtered = kpiData.records.filter(
+        name => name.toLowerCase().includes(query)
+    );
+
+    const pages = Math.max(
+        1, Math.ceil(filtered.length / KPI_PAGE_SIZE)
+    );
+
+    kpiPage = Math.min(kpiPage, pages - 1);
+
+    const start = kpiPage * KPI_PAGE_SIZE;
+
+    filtered.slice(start, start + KPI_PAGE_SIZE)
+        .forEach(name => {
+            const button = document.createElement('button');
+
+            button.type = 'button';
+            button.textContent = name + '  â†’';
+
+            button.addEventListener('click', async () => {
+                try {
+                    const desk = window.parent.frappe;
+
+                    if (!desk || typeof desk.set_route !== 'function') {
+                        throw new Error('Desk navigation unavailable');
+                    }
+
+                    await desk.set_route(
+                        'Form', kpiData.doctype, name
+                    );
+
+                    kpiDialog.close();
+
+                } catch (error) {
+                    kpiStatus.textContent =
+                        'Unable to open this record. Please try again.';
+                }
+            });
+
+            kpiRecords.appendChild(button);
+        });
+
+    kpiStatus.textContent = filtered.length
+        ? filtered.length + ' matching records'
+        : 'No matching records found.';
+
+    document.getElementById('kpi-page').textContent =
+        (kpiPage + 1) + ' / ' + pages;
+
+    kpiPrev.disabled = kpiPage === 0;
+    kpiNext.disabled = kpiPage >= pages - 1;
+}
+
+async function openKpiRecords(metric, label) {
+    if (kpiRequest) kpiRequest.abort();
+
+    const controller = new AbortController();
+
+    kpiRequest = controller;
+
+    kpiData = null;
+    kpiPage = 0;
+    kpiSearch.value = '';
+    kpiSearch.disabled = true;
+    kpiPrev.disabled = true;
+    kpiNext.disabled = true;
+    kpiRecords.replaceChildren();
+
+    document.getElementById('kpi-page').textContent = '';
+    document.getElementById('kpi-title').textContent = label;
+
+    kpiStatus.textContent = 'Loading records...';
+
+    if (!kpiDialog.open) kpiDialog.showModal();
+
+    const timeout = setTimeout(
+        () => controller.abort(), 15000
+    );
+
+    try {
+        const response = await fetch(
+            KPI_API + '?metric=' + encodeURIComponent(metric),
+            {
+                method: 'GET',
+                credentials: 'same-origin',
+                cache: 'no-store',
+                signal: controller.signal,
+                headers: {'Accept': 'application/json'}
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error('Record request failed');
+        }
+
+        const result = await response.json();
+        const data = result.message;
+
+        if (kpiRequest !== controller) return;
+
+        if (!data ||
+            data.metric !== metric ||
+            !['Item', 'Sales Order', 'Sales Invoice', 'Customer']
+                .includes(data.doctype) ||
+            !Array.isArray(data.records) ||
+            data.count !== data.records.length ||
+            !data.records.every(name => typeof name === 'string')) {
+            throw new Error('Invalid record response');
+        }
+
+        kpiData = data;
+        kpiSearch.disabled = false;
+
+        renderKpiRecords();
+
+    } catch (error) {
+        if (kpiRequest !== controller) return;
+
+        kpiStatus.textContent =
+            'Unable to load records. Close and try again.';
+
+    } finally {
+        clearTimeout(timeout);
+
+        if (kpiRequest === controller) {
+            kpiRequest = null;
+        }
+    }
+}
+
+document.getElementById('kpi-close')
+    .addEventListener('click', () => kpiDialog.close());
+
+kpiDialog.addEventListener('close', () => {
+    if (kpiRequest) kpiRequest.abort();
+    kpiRequest = null;
+    kpiData = null;
+});
+
+kpiSearch.addEventListener('input', () => {
+    kpiPage = 0;
+    renderKpiRecords();
+});
+
+kpiPrev.addEventListener('click', () => {
+    if (kpiPage > 0) kpiPage--;
+    renderKpiRecords();
+});
+
+kpiNext.addEventListener('click', () => {
+    kpiPage++;
+    renderKpiRecords();
+});
+
+
+let kpiNavigating = false;
+
+async function navigateKpi(metric, label) {
+    if (kpiNavigating) return;
+
+    kpiNavigating = true;
+
+    const desk = window.parent.frappe;
+
+    const orderFilters = {
+        company: 'Kunyo Gears',
+        order_type: 'Shopping Cart'
+    };
+
+    const invoiceFilters = {
+        company: 'Kunyo Gears'
+    };
+
+    const routes = {
+        total_items: ['Item', {
+            name: ['is', 'set']
+        }],
+
+        customers: ['Customer', {
+            name: ['is', 'set']
+        }],
+
+        inactive_items: ['Item', {
+            custom_is_active: 0
+        }],
+
+        variants: ['Item', {
+            variant_of: ['is', 'set']
+        }],
+
+        online_orders: ['Sales Order', {
+            ...orderFilters
+        }],
+
+        draft_orders: ['Sales Order', {
+            ...orderFilters, docstatus: 0
+        }],
+
+        submitted_orders: ['Sales Order', {
+            ...orderFilters, docstatus: 1
+        }],
+
+        cancelled_orders: ['Sales Order', {
+            ...orderFilters, docstatus: 2
+        }],
+
+        draft_invoices: ['Sales Invoice', {
+            ...invoiceFilters, docstatus: 0
+        }],
+
+        draft_invoice_value: ['Sales Invoice', {
+            ...invoiceFilters, docstatus: 0
+        }],
+
+        submitted_invoice_value: ['Sales Invoice', {
+            ...invoiceFilters, docstatus: 1
+        }]
+    };
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(), 15000
+    );
+
+    try {
+        if (!desk || typeof desk.set_route !== 'function') {
+            throw new Error('ERP navigation unavailable');
+        }
+
+        let doctype;
+        let filters;
+
+        if (Object.prototype.hasOwnProperty.call(
+            routes, metric
+        )) {
+            [doctype, filters] = routes[metric];
+
+        } else {
+            const response = await fetch(
+                KPI_API + '?metric=' +
+                encodeURIComponent(metric),
+                {
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                    signal: controller.signal
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('Unable to load records');
+            }
+
+            const result = await response.json();
+            const data = result.message;
+
+            if (!data ||
+                data.metric !== metric ||
+                data.doctype !== 'Item' ||
+                !Array.isArray(data.records) ||
+                data.count !== data.records.length ||
+                !data.records.every(
+                    name => typeof name === 'string'
+                )) {
+                throw new Error('Invalid record response');
+            }
+
+            doctype = 'Item';
+
+            filters = {
+                name: data.records.length
+                    ? ['in', data.records]
+                    : ['is', 'not set']
+            };
+        }
+
+        desk.route_options = filters;
+
+        await desk.set_route('List', doctype);
+
+    } catch (error) {
+        if (desk) desk.route_options = null;
+
+        console.error('Kunyo navigation:', error);
+
+        if (desk && typeof desk.msgprint === 'function') {
+            desk.msgprint({
+                title: 'Navigation unavailable',
+                message: 'Unable to open the filtered list.',
+                indicator: 'orange'
+            });
+        } else {
+            window.alert('Unable to open records.');
+        }
+
+    } finally {
+        clearTimeout(timeout);
+        kpiNavigating = false;
+    }
+}
+
+function activateKpiCards(id, rows) {
+    const cards = document.getElementById(id)
+        .querySelectorAll('.card');
+
+    const metrics = KPI_METRICS[id];
+
+    if (!metrics || cards.length !== metrics.length) {
+        throw new Error('KPI mapping mismatch');
+    }
+
+    cards.forEach((card, index) => {
+        const label = rows[index][0];
+
+        card.classList.add('kpi-clickable');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute(
+            'aria-label', 'View records: ' + label
+        );
+
+        const link = document.createElement('div');
+        link.className = 'kpi-link';
+        link.textContent = 'View records  â†’';
+
+        card.appendChild(link);
+
+        const open = () => navigateKpi(
+            metrics[index], label
+        );
+
+        card.addEventListener('click', open);
+
+        card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                open();
+            }
+        });
+    });
+}
+
+let reportData = null;
+
+function reportMonths(data, count) {
+    const match = /^(\d{4})-(\d{2})/.exec(
+        data.prepared_at
+    );
+
+    if (!match) {
+        throw new Error('Invalid reporting date');
+    }
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+
+    if (month < 1 || month > 12) {
+        throw new Error('Invalid reporting month');
+    }
+
+    return Array.from({length: count}, (_, i) => {
+        const date = new Date(Date.UTC(
+            year, month - count + i, 1
+        ));
+
+        return date.toISOString().slice(0, 7);
+    });
+}
+
+function selectedMonths(data) {
+    const count = Number(
+        document.getElementById('report-period').value
+    );
+
+    if (![3, 6, 12].includes(count)) {
+        throw new Error('Invalid reporting period');
+    }
+
+    return reportMonths(data, count);
+}
+
+function filteredRows(data, key, fields) {
+    const lookup = new Map(
+        data[key].map(row => [row.month, row])
+    );
+
+    return selectedMonths(data).map(month => {
+        const row = {month};
+
+        fields.forEach(field => {
+            const value = Number(
+                lookup.get(month)?.[field] ?? 0
+            );
+
+            if (!Number.isFinite(value)) {
+                throw new Error('Invalid reporting value');
+            }
+
+            row[field] = value;
+        });
+
+        return row;
+    });
+}
+
+function setReportControls(enabled) {
+    document.getElementById('report-period').disabled =
+        !enabled;
+
+    document.getElementById('report-export').disabled =
+        !enabled;
+}
+
+function exportReport() {
+    if (!reportData || loading) return;
+
+    const data = reportData;
+
+    const orders = filteredRows(
+        data, 'monthly_orders',
+        ['total_orders','draft_orders',
+         'submitted_orders','cancelled_orders']
+    );
+
+    const invoices = filteredRows(
+        data, 'monthly_invoices',
+        ['draft_count','submitted_count',
+         'draft_value','submitted_value']
+    );
+
+    const rows = [
+        ['Company', data.company],
+        ['Currency', data.currency],
+        ['Generated at', data.prepared_at],
+        ['Scope', 'Monthly trends only'],
+        ['Note', 'Current month is incomplete'],
+        ['Note', 'Draft invoices are not confirmed revenue'],
+        [],
+        ['Month','Online orders','Draft orders',
+         'Submitted orders','Cancelled orders',
+         'Draft invoices','Submitted invoices',
+         'Draft invoice value','Submitted invoice value']
+    ];
+
+    orders.forEach((row, i) => {
+        const invoice = invoices[i];
+
+        rows.push([
+            row.month,
+            row.total_orders,
+            row.draft_orders,
+            row.submitted_orders,
+            row.cancelled_orders,
+            invoice.draft_count,
+            invoice.submitted_count,
+            invoice.draft_value,
+            invoice.submitted_value
+        ]);
+    });
+
+    function csvCell(value) {
+        if (typeof value === 'number') {
+            return String(value);
+        }
+
+        let text = String(value ?? '');
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return '"' + text.replace(/"/g, '""') + '"';
+    }
+
+    const csv = rows.map(
+        row => row.map(csvCell).join(',')
+    ).join('\r\n');
+
+    const url = URL.createObjectURL(new Blob(
+        ['\uFEFF', csv],
+        {type:'text/csv;charset=utf-8'}
+    ));
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Kunyo-Analytics-' +
+        orders[0].month + '-to-' +
+        orders[orders.length - 1].month + '.csv';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+/* KUNYO ANALYTICS DIRECT NAVIGATION V1 */
+
+function activateAnalyticsLinks(id, selector, metrics) {
+    const elements = document.getElementById(id)
+        .querySelectorAll(selector);
+
+    if (elements.length !== metrics.length) {
+        console.warn('Analytics mapping mismatch:', id);
+        return;
+    }
+
+    elements.forEach((element, index) => {
+        const metric = metrics[index];
+
+        if (!metric) return;
+
+        const label = element.textContent.trim()
+            .replace(/\s+/g, ' ');
+
+        element.classList.add('analytics-clickable');
+        element.setAttribute('role', 'button');
+        element.setAttribute('tabindex', '0');
+        element.setAttribute(
+            'aria-label', 'View records: ' + label
+        );
+        element.title = 'View matching records';
+
+        const open = () => navigateKpi(metric, label);
+
+        element.addEventListener('click', open);
+
+        element.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                open();
+            }
+        });
+    });
+}
+
+function renderDashboard(DATA) {
+
+const icons={
+box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 5 9-5M12 12v9"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+alert:'<path d="M12 3L2 21h20zM12 9v5M12 17v1"/>',
+cart:'<path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>',
+receipt:'<path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8M8 12h8M8 16h5"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>'
+};
+
+const colors={
+blue:['#2563eb','#eaf1ff'],
+green:['#059669','#e5f8ef'],
+red:['#dc2626','#fef0f0'],
+orange:['#d97706','#fff5df'],
+purple:['#7c3aed','#f2eaff']
+};
+
+function renderCards(id,rows){
+document.getElementById(id).innerHTML=rows.map(
+([label,value,note,icon,color])=>`
+<article class="card" style="background:${colors[color][1]}">
+<div class="card-top">
+<div class="icon" style="color:${colors[color][0]};background:${colors[color][1]}">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[icon]}</svg>
+</div>
+</div>
+<div class="label">${label}</div>
+<div class="value" style="color:${colors[color][0]}">${value}</div>
+<div class="muted">${note}</div>
+</article>`).join('');
+}
+
+
+const I = DATA.inventory;
+const O = DATA.order_summary;
+const F = DATA.invoice_summary;
+const B = DATA.business_counts;
+const C = DATA.catalogue_summary;
+
+const fmt = n => Number(n).toLocaleString('en-IN');
+const money = n => DATA.currency + ' ' + fmt(n);
+
+const esc = value => String(value ?? '').replace(
+    /[&<>"']/g,
+    c => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    })[c]
+);
+
+const products = [
+    ['Total Items',fmt(I.total_erp_items),'All items registered in ERP','box','blue'],
+    ['Storefront Products',fmt(I.storefront_products),'Main products eligible for the online store','check','green'],
+    ['Inactive Item Records',fmt(I.inactive_item_records),'Items not marked active for the online store','box','purple'],
+    ['In-Stock Products',fmt(I.in_stock),'Products with physical stock in Kunyo warehouses','box','green'],
+    ['Out-of-Stock Products',fmt(I.out_of_stock),'Products with zero or negative stock','alert','red'],
+    ['Upcoming Products',fmt(I.upcoming),'Products marked for future launch','calendar','orange'],
+    ['Product Variants',fmt(I.variant_records),'Individual product variations','box','blue'],
+    ['Stock Quantity 1â€“5',fmt(I.stock_between_1_and_5),'Products with only 1â€“5 units in stock','alert','orange']
+];
+
+const sales = [
+    ['Online Orders',fmt(O.total_orders),'All-time online orders','cart','blue'],
+    ['Draft Online Orders',fmt(O.draft_orders),'Online orders awaiting submission','receipt','orange'],
+    ['Submitted Orders',fmt(O.submitted_orders),'Orders officially submitted in ERP','check','green'],
+    ['Cancelled Orders',fmt(O.cancelled_orders),'Orders cancelled in ERP','alert','red'],
+    ['Total Customers',fmt(B.customers),'Site-wide customer records','box','blue'],
+    ['Draft Sales Invoices',fmt(F.draft_count),'Invoices awaiting submission','receipt','orange'],
+    ['Draft Invoice Value',money(F.draft_value),'Invoice value pending confirmation','receipt','purple'],
+    ['Submitted Invoice Value',money(F.submitted_value),'Total value of submitted invoices','check','green']
+];
+
+renderCards('products', products);
+activateKpiCards('products', products);
+renderCards('sales', sales);
+activateKpiCards('sales', sales);
+
+function bars(id, rows, color, maxValue) {
+    const max = maxValue || Math.max(1, ...rows.map(r => Number(r[1])));
+
+    document.getElementById(id).innerHTML = rows.map(
+        ([name,value]) => `
+        <div class="analytics-bar">
+          <div class="analytics-label">
+            <span>${esc(name)}</span>
+            <strong>${fmt(value)}</strong>
+          </div>
+          <div class="analytics-track">
+            <div class="analytics-fill"
+                 style="width:${Math.min(100,Number(value)/max*100)}%;background:${color}">
+            </div>
+          </div>
+        </div>`
+    ).join('');
+}
+
+const health = Number(DATA.stock_health_percent || 0);
+
+document.getElementById('inventory-health').innerHTML = `
+<div class="health-donut" style="background:conic-gradient(
+    #10b981 0% ${health}%,
+    #ef4444 ${health}% 100%
+)">
+    <div class="health-center">
+        <strong>${health}%</strong>
+        <span class="muted">In stock</span>
+    </div>
+</div>
+<div class="legend">
+<span><i class="dot" style="background:#10b981"></i>In stock</span>
+<strong>${fmt(I.in_stock)}</strong>
+</div>
+<div class="legend">
+<span><i class="dot" style="background:#ef4444"></i>Out of stock</span>
+<strong>${fmt(I.out_of_stock)}</strong>
+</div>
+<div class="snapshot-note">
+${fmt(I.variant_templates)} variant templates excluded from stock evaluation.
+</div>`;
+
+bars('orders', [
+    ['Draft',O.draft_orders],
+    ['Submitted',O.submitted_orders],
+    ['Cancelled',O.cancelled_orders]
+], '#527bd5', O.total_orders);
+
+bars(
+    'category-chart',
+    DATA.categories.slice(0,8).map(r => [r.category,r.products]),
+    '#818cf8'
+);
+
+bars(
+    'brand-chart',
+    DATA.brands.filter(r => r.brand !== 'Unspecified')
+        .slice(0,8).map(r => [r.brand,r.products]),
+    '#14b8a6'
+);
+
+function chart(id, rows, series, mode) {
+    const W=680,H=245,L=62,R=20,T=20,B=42;
+    const cw=W-L-R,ch=H-T-B;
+
+    const values = rows.flatMap(
+        r => series.map(s => Number(r[s.key]))
+    );
+
+    if (!values.every(Number.isFinite)) {
+        throw new Error('Invalid chart values');
+    }
+
+    const minimum = Math.min(0, ...values);
+    const maximum = Math.max(0, ...values);
+
+    const span = Math.max(1, maximum - minimum);
+    const rawStep = span / 4;
+
+    const magnitude = Math.pow(
+        10, Math.floor(Math.log10(rawStep))
+    );
+
+    const normalized = rawStep / magnitude;
+
+    const factor = [1, 2, 5, 10].find(
+        n => n >= normalized
+    ) || 10;
+
+    const step = Math.max(1, factor * magnitude);
+
+    const floor = Math.floor(minimum / step) * step;
+
+    const ceiling = Math.max(
+        floor + step,
+        Math.ceil(maximum / step) * step
+    );
+
+    const range = ceiling - floor;
+
+    const x = i => L + (i+0.5)*cw/Math.max(rows.length,1);
+
+    const y = v => T + ch -
+        (Number(v) - floor) / range * ch;
+
+    let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}"
+        role="img" aria-label="${esc(id)}">`;
+
+    const ticks = Math.round(range / step);
+
+    for(let i=0;i<=ticks;i++) {
+        const value = floor + i * step;
+        const yy=y(value);
+
+        svg += `<line x1="${L}" y1="${yy}" x2="${W-R}"
+            y2="${yy}" stroke="#e7edf5"/>
+            <text x="${L-8}" y="${yy+4}" text-anchor="end"
+            font-size="10" fill="#64748b">${fmt(value)}</text>`;
+    }
+
+    svg += `<line x1="${L}" y1="${y(0)}"
+        x2="${W-R}" y2="${y(0)}"
+        stroke="#94a3b8" stroke-width="1.2"/>`;
+
+    rows.forEach((r,i) => {
+        svg += `<text x="${x(i)}" y="${H-14}"
+            text-anchor="middle" font-size="11" fill="#64748b">
+            ${esc(r.month)}</text>`;
+    });
+
+    series.forEach((s,si) => {
+        if(mode==='line') {
+            const points=rows.map((r,i)=>
+                `${x(i)},${y(r[s.key])}`).join(' ');
+
+            svg += `<polyline points="${points}" fill="none"
+                stroke="${s.color}" stroke-width="2.7"
+                stroke-linejoin="round" stroke-linecap="round"/>`;
+
+            rows.forEach((r,i)=>{
+                svg += `<circle cx="${x(i)}" cy="${y(r[s.key])}"
+                    r="4" fill="${s.color}">
+                    <title>${esc(r.month)}: ${fmt(r[s.key])}</title>
+                    </circle>`;
+            });
+        } else {
+            const width=Math.min(28,cw/Math.max(rows.length,1)/3);
+
+            rows.forEach((r,i)=>{
+                const value=Number(r[s.key]) || 0;
+                const xx=x(i)+(si-series.length/2)*width;
+
+                const barY = Math.min(y(0), y(value));
+                const barHeight = Math.abs(y(0) - y(value));
+
+                svg += `<rect x="${xx}" y="${barY}"
+                    width="${width-3}" height="${barHeight}"
+                    rx="3" fill="${s.color}">
+                    <title>${esc(r.month)}: ${money(value)}</title>
+                    </rect>`;
+            });
+        }
+    });
+
+    svg += '</svg>';
+
+    document.getElementById(id).innerHTML=svg;
+}
+
+chart('monthly-order-chart', filteredRows(
+        DATA, 'monthly_orders',
+        ['total_orders','draft_orders',
+         'submitted_orders','cancelled_orders']
+    ), [
+    {key:'total_orders',color:'#2563eb'},
+    {key:'draft_orders',color:'#f59e0b'},
+    {key:'submitted_orders',color:'#10b981'}
+], 'line');
+
+chart('financial-chart', filteredRows(
+        DATA, 'monthly_invoices',
+        ['draft_value','submitted_value']
+    ), [
+    {key:'draft_value',color:'#818cf8'},
+    {key:'submitted_value',color:'#10b981'}
+], 'bar');
+
+document.getElementById('financial-summary').innerHTML=`
+<div class="financial-summary">
+    <div class="financial-tile">
+        <span class="muted">Draft invoice value</span>
+        <strong>${money(F.draft_value)}</strong>
+        <span class="muted">${fmt(F.draft_count)} draft invoices</span>
+    </div>
+    <div class="financial-tile">
+        <span class="muted">Submitted invoice value</span>
+        <strong>${money(F.submitted_value)}</strong>
+        <span class="muted">${fmt(F.submitted_count)} submitted invoices</span>
+    </div>
+</div>
+<div class="snapshot-note">
+Draft invoices are not confirmed revenue. Current month is incomplete.
+</div>`;
+
+document.getElementById('catalogue-chart').innerHTML = [
+    ['Product categories',C.category_count],
+    ['Named brands',C.named_brand_count],
+    ['Products without brand',C.products_without_brand],
+    ['Suppliers',B.suppliers],
+    ['Purchase orders',B.purchase_orders],
+    ['Available products',I.available]
+].map(([label,value])=>`
+<div class="legend">
+    <span>${esc(label)}</span>
+    <strong>${fmt(value)}</strong>
+</div>`).join('');
+
+document.getElementById('dynamic-insights').innerHTML=`
+<div class="insight" style="border-color:#dc2626">
+<strong>Inventory Attention</strong>
+<div class="muted">${fmt(I.out_of_stock)} products have no positive physical stock.</div>
+</div>
+<div class="insight" style="border-color:#d97706">
+<strong>Order Review</strong>
+<div class="muted">${fmt(O.draft_orders)} online orders remain in Draft status.</div>
+</div>
+<div class="insight" style="border-color:#7c3aed">
+<strong>Invoice Review</strong>
+<div class="muted">${fmt(F.draft_count)} draft invoices require review. Draft value is not confirmed revenue.</div>
+</div>
+<div class="insight" style="border-color:#0891b2">
+<strong>Catalogue Quality</strong>
+<div class="muted">${fmt(C.products_without_brand)} products have no specified brand.</div>
+</div>`;
+
+
+
+activateAnalyticsLinks(
+    'inventory-health', '.legend',
+    ['in_stock', 'out_of_stock']
+);
+
+activateAnalyticsLinks(
+    'orders', '.analytics-bar',
+    ['draft_orders', 'submitted_orders', 'cancelled_orders']
+);
+
+activateAnalyticsLinks(
+    'financial-summary', '.financial-tile',
+    ['draft_invoice_value', 'submitted_invoice_value']
+);
+
+activateAnalyticsLinks(
+    'dynamic-insights', '.insight',
+    ['out_of_stock', 'draft_orders', 'draft_invoices', null]
+);
+
+document.getElementById('snapshot-footer').textContent =
+    'Kunyo Gears | Live ERPNext data | Updated: '
+    + DATA.prepared_at
+    + ' | Physical stock: Kunyo warehouses'
+    + ' | KPI totals: All time';
+
+}
+
+const API_URL =
+    '/api/method/deskgoo_ecommerce.api.kunyo_analytics.dashboard_api.get_dashboard_data';
+
+const outputIds = [
+    'products', 'sales', 'monthly-order-chart',
+    'inventory-health', 'orders', 'category-chart',
+    'brand-chart', 'financial-summary',
+    'financial-chart', 'catalogue-chart',
+    'dynamic-insights', 'snapshot-footer'
+];
+
+function clearDashboard() {
+    outputIds.forEach(id => {
+        document.getElementById(id).textContent = '';
+    });
+}
+
+function validateData(data) {
+    if (!data ||
+        data.version !== 2 ||
+        data.mode !== 'live' ||
+        data.company !== 'Kunyo Gears' ||
+        data.currency !== 'NPR') {
+        throw new Error('Invalid dashboard response');
+    }
+
+    const objects = [
+        'inventory', 'order_summary',
+        'invoice_summary', 'business_counts',
+        'catalogue_summary', 'source_timestamps'
+    ];
+
+    objects.forEach(key => {
+        if (!data[key] ||
+            typeof data[key] !== 'object' ||
+            Array.isArray(data[key])) {
+            throw new Error('Incomplete dashboard response');
+        }
+    });
+
+    const arrays = [
+        'monthly_orders', 'monthly_invoices',
+        'categories', 'brands'
+    ];
+
+    arrays.forEach(key => {
+        if (!Array.isArray(data[key])) {
+            throw new Error('Invalid analytics dataset');
+        }
+    });
+
+    if (!Number.isFinite(data.stock_health_percent) ||
+        data.stock_health_percent < 0 ||
+        data.stock_health_percent > 100 ||
+        typeof data.prepared_at !== 'string') {
+        throw new Error('Invalid dashboard metadata');
+    }
+
+    return data;
+}
+
+let loading = false;
+
+async function loadDashboard() {
+    if (loading) return;
+
+    const status = document.getElementById('live-status');
+    const refresh = document.getElementById('live-refresh');
+
+    loading = true;
+    reportData = null;
+    setReportControls(false);
+    refresh.disabled = true;
+
+    clearDashboard();
+
+    status.textContent = 'Loading latest ERPNext data...';
+    status.dataset.state = 'loading';
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(), 15000
+    );
+
+    try {
+        const response = await fetch(API_URL, {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: {
+                'Accept': 'application/json'
+            },
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error('Dashboard request failed');
+        }
+
+        const result = await response.json();
+        const data = validateData(result.message);
+
+        renderDashboard(data);
+        reportData = data;
+        setReportControls(true);
+
+        status.textContent = 'Live data loaded successfully';
+        status.dataset.state = 'success';
+
+    } catch (error) {
+        reportData = null;
+        setReportControls(false);
+        clearDashboard();
+
+        status.textContent =
+            'Unable to load dashboard data. '
+            + 'Check your access or connection and retry.';
+
+        status.dataset.state = 'error';
+
+    } finally {
+        clearTimeout(timeout);
+        loading = false;
+        refresh.disabled = false;
+    }
+}
+
+document.getElementById('live-refresh')
+    .addEventListener('click', loadDashboard);
+
+document.getElementById('report-period')
+    .addEventListener('change', () => {
+        if (reportData && !loading) {
+            renderDashboard(reportData);
+        }
+    });
+
+document.getElementById('report-export')
+    .addEventListener('click', exportReport);
+
+loadDashboard();
+
+</script>
+</body>
+</html>
